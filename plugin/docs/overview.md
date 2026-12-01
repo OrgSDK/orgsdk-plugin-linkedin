@@ -61,16 +61,10 @@ Required scopes: `r_liteprofile`, `r_emailaddress`, `w_member_social`,
 ## Using it in a workflow
 
 ```typescript
-const profile = await getProfile();
+// Check which LinkedIn profile is connected before publishing a post.
+const profile = await linkedin.getProfile({});
 
-await createPost({
-  authorUrn: profile.urn,            // person URN, or an organization URN
-  text: "We just shipped agent goals + iteration tracking 🎯",
-  visibility: "PUBLIC",
-  linkUrl: "https://acme.com/changelog/agent-goals",
-  linkTitle: "Agent Goals",
-  linkDescription: "Measure what matters, automatically.",
-});
+return profile.name;
 ```
 
 ## Notes

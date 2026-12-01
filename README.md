@@ -30,6 +30,19 @@ secret record. See [the current distribution guide](docs/npm-distribution.md).
 
 The API version is `202610`; identity uses OpenID Connect `openid profile email` and `/v2/userinfo`. Posting requires the approved social scopes. `getPostAnalytics({postUrn, organizationUrn})` requires organization access and reports organic organization statistics. It does not report personal-profile impressions. Community Management approval is a provider prerequisite.
 
+## Try it in a project
+
+Enable the plugin and attach its project credential, then run this example in an OrgSDK action.
+
+```typescript
+// Check which LinkedIn profile is connected before publishing a post.
+const profile = await linkedin.getProfile({});
+
+return profile.name;
+```
+
+The result is the connected profile’s name.
+
 ## Historical author-source and hosted-catalogue reference
 
 The material below preserves the original extraction and legacy authoring

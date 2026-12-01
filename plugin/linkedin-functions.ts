@@ -109,7 +109,10 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Get current user profile",
-					code: "const profile = await linkedin.getProfile();\nconsole.log(`Posting as: ${profile.name}`);",
+					code: `// Check which profile can publish through this connection.
+const profile = await linkedin.getProfile({});
+
+return profile.name;`,
 				},
 			],
 		},
@@ -176,7 +179,12 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Find company page URN",
-					code: "const orgs = await linkedin.getOrganizations();\nconst quokly = orgs.find(o => o.name.includes('Quokly'));",
+					code: `// Read the organisation pages connected to this account.
+const pages = await linkedin.getOrganizations({});
+
+// Replace the name with your company to find its LinkedIn identifier.
+const company = pages.find((page) => page.name === "Example Company");
+return company?.urn;`,
 				},
 			],
 		},
@@ -326,20 +334,27 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Share a blog post link",
-					code: `const result = await linkedin.createPost({
-  text: "New on the blog: Why source transparency matters in AI research",
-  linkUrl: "https://quokly.com.au/blog/why-source-transparency",
-  linkTitle: "Why Source Transparency Matters in AI Research",
-  linkDescription: "Learn how verified sources improve AI-powered research."
+					code: `// Publish this link on the connected account. Replace the sample link with your article.
+return await linkedin.createPost({
+  text: "Read about our new workshop",
+  linkUrl: "https://example.com/workshop",
+  linkTitle: "Our new workshop",
+  linkDescription: "Find workshop dates and opening hours."
 });`,
 				},
 				{
 					title: "Post as company page",
-					code: `const orgs = await linkedin.getOrganizations();
-const companyUrn = orgs.find(o => o.name.includes('Quokly')).urn;
-await linkedin.createPost({
-  text: "Quokly helps founders research with confidence.",
-  authorUrn: companyUrn,
+					code: `// Look up the company page that should publish this message.
+const pages = await linkedin.getOrganizations({});
+const company = pages.find((page) => page.name === "Example Company");
+if (!company) {
+  return "Company page not found.";
+}
+
+// This publishes the message on that company page.
+return await linkedin.createPost({
+  authorUrn: company.urn,
+  text: "Our workshop is open on Saturday.",
 });`,
 				},
 			],
