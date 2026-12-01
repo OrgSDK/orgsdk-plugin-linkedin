@@ -1,6 +1,6 @@
 {
 	"name": "@orgsdk/plugin-linkedin",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"description": "LinkedIn posting and analytics: personal and organization page posts, engagement metrics",
 	"type": "module",
 	"private": true,
